@@ -1,0 +1,20 @@
+Parameter,Value,Unit,Notes
+Cleanable area,2000,sq ft,Editable per-visit square footage
+Production rate,600,sq ft/hr,Residential typical 400-800; commercial office 2000-4000
+Base hourly wage,18.00,USD/hr,Direct cleaner wage before payroll taxes/WC
+Payroll burden,18,%,FICA + FUTA/SUTA + workers comp + liability
+Supplies per visit,15.00,USD,Consumables & chemical allocation
+Target gross margin,35,%,True gross margin (NOT markup)
+Visits per month,4,visits,4=weekly; 2.17=biweekly; 20=5x/wk commercial
+,,,
+Calculated Metric,Formula / Output,Unit,Formula Explanation
+Labor hours per visit,=B2/B3,hours,Area / Production rate
+Burdened hourly wage,=B4*(1+B5/100),USD/hr,Base wage * (1 + burden%)
+Direct labor cost,=B11*B12,USD,Labor hours * Burdened wage
+Total direct cost,=B13+B6,USD,Direct labor + Supplies
+Bid per visit (true margin),=B14/(1-B7/100),USD,Direct cost / (1 - target margin%)
+Gross profit per visit,=B15-B14,USD,Bid - Direct cost
+Price per sq ft,=B15/B2,USD/sq ft,Bid / Cleanable area
+Effective revenue per labor-hr,=B15/B11,USD/hr,Bid / Labor hours
+Monthly contract value,=B15*B8,USD/mo,Bid per visit * Visits per month
+Comparison: 35% Markup Trap,=B14*(1+B7/100),USD,Leaves only 25.9% margin instead of 35%

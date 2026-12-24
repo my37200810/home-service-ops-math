@@ -1,0 +1,21 @@
+Parameter,Value,Unit,Notes
+Active routes (trucks),2,routes,Number of daily mowing/maintenance routes
+Workers per route,2,workers,Average crew riding in each truck
+Drive minutes cut per route/day,20,min/day,Conservative backtracking reduction
+Operating days per month,21,days/mo,Typical peak-season mowing days
+Burdened crew hourly wage,18.82,USD/hr,Default: US BLS May 2025 landscaping median
+Miles cut per route/day,8,miles/day,Fewer deadhead miles per truck
+Vehicle cost per mile,0.70,USD/mile,Fuel + maintenance + depreciation (IRS benchmark)
+Monthly routing software cost,100.00,USD/mo,Incremental monthly subscription cost
+,,,
+Calculated Metric,Formula / Output,Unit,Formula Explanation
+Truck hours freed per month,=B2*(B4/60)*B5,hours/mo,Routes * (mins/60) * operating days
+Crew hours recovered per month,=B12*B3,crew-hrs/mo,Truck hours * workers per truck
+Extra 25-min stops capacity,=INT((B12*60)/25),stops/mo,Additional billable stops possible
+Monthly labor value recovered,=B13*B6,USD/mo,Crew hours * hourly wage
+Monthly miles eliminated,=B2*B7*B5,miles/mo,Routes * miles cut/day * operating days
+Monthly fuel & mileage savings,=B16*B8,USD/mo,Miles eliminated * cost per mile
+Gross monthly savings,=B15+B17,USD/mo,Labor value + fuel/mileage savings
+Net monthly benefit,=B18-B9,USD/mo,Gross savings - software cost
+Labor-only break-even hours,=B9/B6,crew-hrs/mo,Software cost / hourly wage
+Break-even drive min / route / day,=(B20*60)/(B2*B3*B5),min/day,Minimum daily cut per truck to pay for itself

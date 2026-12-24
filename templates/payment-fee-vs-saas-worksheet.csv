@@ -1,0 +1,12 @@
+Parameter,Value,Unit,Notes
+Completed visits per month,110,visits,Example: 5 cleaners * 22 visits/cleaner
+Average job ticket,217.91,USD,MaidCentral Cleaning Index baseline
+Base monthly software fee,149.00,USD/mo,Example: 5-user annual plan tier
+Share of invoices paid by ACH,25,%,Remaining % paid by online card
+,,,
+Payment Channel,Monthly Processing Fee,Total Monthly Cost (SaaS + Fees),Notes
+Online Card (2.9% + $0.30),=B2*(B3*0.029+0.30),=B4+B8,Standard Stripe / Jobber online card rate
+Card on File (3.49%),=B2*(B3*0.0349),=B4+B9,Typical card-on-file processing tier
+ACH Bank Transfer (1.0%),=B2*(B3*0.01),=B4+B10,Standard 1% ACH bank payment rate
+Blended (ACH % + 2.9%+$0.30 Card),=(B5/100)*B10+(1-B5/100)*B8,=B4+B11,Shifting B5% of recurring invoices to ACH
+Monthly Savings vs 100% Online Card,=B8-B11,=B12*12,Col B = monthly savings; Col C = annualized savings
